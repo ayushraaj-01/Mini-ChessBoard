@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chess — Auto Rotate & Timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Chess — Local PvP</h1>
+      
+      <div class="timers-bar">
+        <div class="timer-box" id="timerBlack">10:00</div>
+        <div id="turnIndicator">White to move</div>
+        <div class="timer-box" id="timerWhite">10:00</div>
+      </div>
+
+      <div class="top-controls">
+        <button id="newBtn">Reset Game</button>
+        <button id="undoBtn">Undo</button>
+        </div>
+    </header>
+
+    <section class="main">
+      <aside class="captured-sidebar" id="capturedWhite"></aside>
+
+      <div id="boardWrap">
+        <div id="board" class="board" aria-label="Chess board"></div>
+        
+        <div id="startOverlay" class="overlay">
+          <div class="overlay-content">
+            <h2>Ready to Play?</h2>
+            <p>10 Minute Blitz</p>
+            <button id="startBtn">Start Game</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="captured-sidebar" id="capturedBlack"></aside>
+    </section>
+    
+    <div class="history-container">
+      <h3>Move History</h3>
+      <ol id="history" class="history"></ol>
+    </div>
+
+    <div id="promoModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Promote Pawn</h3>
+        <div class="promo-options">
+          <button data-type="Q">♛</button>
+          <button data-type="R">♜</button>
+          <button data-type="B">♝</button>
+          <button data-type="N">♞</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="chess.js"></script>
+</body>
+</html>
